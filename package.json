@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --outfile=assets/portfolio.js",
+    "build": "rm -rf dist && mkdir -p dist/assets dist/images && esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --outfile=dist/assets/portfolio.js && cp index.html dist/index.html && cp -R public/images/. dist/images/",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.12",
     "vite": "^6.0.5"
   }
 }
